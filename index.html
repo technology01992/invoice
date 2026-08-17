@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invoice Generator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div>
+        <h1>Invoice Generator</h1>
+        <p>Create, calculate, and print invoices quickly.</p>
+      </div>
+      <button id="printButton">Print / Export PDF</button>
+    </header>
+
+    <section class="panel">
+      <div class="panel-block">
+        <h2>Invoice Details</h2>
+        <div class="grid">
+          <label>
+            Your Company
+            <input id="companyName" type="text" placeholder="Your company name" value="Acme Corp" />
+          </label>
+          <label>
+            Client Name
+            <input id="clientName" type="text" placeholder="Client name" value="Client Co." />
+          </label>
+          <label>
+            Invoice #
+            <input id="invoiceNumber" type="text" value="INV-1001" />
+          </label>
+          <label>
+            Date
+            <input id="invoiceDate" type="date" />
+          </label>
+          <label>
+            Due Date
+            <input id="dueDate" type="date" />
+          </label>
+        </div>
+      </div>
+
+      <div class="panel-block">
+        <h2>Line Items</h2>
+        <div class="table-wrap">
+          <table id="itemsTable">
+            <thead>
+              <tr>
+                <th>Description</th>
+                <th>Qty</th>
+                <th>Unit Price</th>
+                <th>Total</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="itemsBody"></tbody>
+          </table>
+        </div>
+        <button id="addItemButton" class="secondary">Add Item</button>
+      </div>
+
+      <div class="panel-block summary-panel">
+        <div>
+          <label>
+            Tax (%)
+            <input id="taxRate" type="number" min="0" step="0.1" value="10" />
+          </label>
+          <label>
+            Notes
+            <textarea id="invoiceNotes" rows="3" placeholder="Payment terms, notes, or instructions.">Thank you for your business!</textarea>
+          </label>
+        </div>
+        <div class="totals">
+          <div class="totals-row"><span>Subtotal</span><strong id="subtotalDisplay">$0.00</strong></div>
+          <div class="totals-row"><span>Tax</span><strong id="taxDisplay">$0.00</strong></div>
+          <div class="totals-row total"><span>Total</span><strong id="totalDisplay">$0.00</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel preview-panel">
+      <h2>Invoice Preview</h2>
+      <article id="invoicePreview" class="invoice-card">
+        <div class="invoice-header">
+          <div>
+            <h3 id="previewCompany">Acme Corp</h3>
+            <p id="previewClient">Bill to: Client Co.</p>
+          </div>
+          <div>
+            <p><strong>Invoice</strong></p>
+            <p id="previewNumber">INV-1001</p>
+            <p id="previewDate">Date: </p>
+            <p id="previewDueDate">Due: </p>
+          </div>
+        </div>
+
+        <table class="preview-table">
+          <thead>
+            <tr><th>Description</th><th>Qty</th><th>Unit</th><th>Total</th></tr>
+          </thead>
+          <tbody id="previewItems"></tbody>
+        </table>
+
+        <div class="preview-summary">
+          <div><span>Subtotal</span><strong id="previewSubtotal">$0.00</strong></div>
+          <div><span>Tax</span><strong id="previewTax">$0.00</strong></div>
+          <div class="preview-total"><span>Total</span><strong id="previewTotal">$0.00</strong></div>
+        </div>
+
+        <div class="preview-notes">
+          <p id="previewNotes">Thank you for your business!</p>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
